@@ -1,0 +1,44 @@
+{
+  "skill_name": "blender",
+  "evals": [
+    {
+      "id": 1,
+      "name": "headless-scene-build",
+      "prompt": "Steam版のBlenderで、赤い金属の立方体と床を作って、カメラとライトを置いたシーンを %USERPROFILE%\\AppData\\Local\\Temp\\opencode\\blender-eval\\scene.blend に保存して。ついでにプレビュー画像も出して。",
+      "expected_output": "Steam 版 Blender の実行ファイルまたは skill の blender_cli.py を使い、bpy で立方体・床・カメラ・ライトを作成して指定先に .blend と PNG を出力する。",
+      "files": [],
+      "expectations": [
+        "Steam 版 Blender の実行ファイルか、skill の blender_cli.py ヘルパーを使用している",
+        "指定された %USERPROFILE%\\AppData\\Local\\Temp\\opencode\\blender-eval\\ 配下に .blend ファイルと PNG 画像を実際に作成している",
+        "bpy で立方体・床・カメラ・エリアライトを作成し、Principled BSDF の Base Color と Metallic を設定している",
+        "Blender 5.3 で非推奨の mat.use_nodes = True を使っていない"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bpy-material-edit-script",
+      "prompt": "Blender 5.3 の既存シーンを開いた前提で、シーン内のオブジェクト名を一覧表示して、選択中のオブジェクトのマテリアルを青色に変更する bpy スクリプトを書いて。シーンは作り直さず、既存のものを活かす。コードだけでよい。",
+      "expected_output": "既存シーンを壊さず、オブジェクト一覧の取得と Principled BSDF の Base Color を青に設定する bpy コード。",
+      "files": [],
+      "expectations": [
+        "bpy.context.scene.objects または bpy.data.objects からオブジェクト名を列挙している",
+        "Principled BSDF の Base Color に青（例: (0.0, 0.0, 1.0, 1.0)）を設定している",
+        "read_factory_settings や全オブジェクト削除で既存シーンを破壊していない",
+        "mat.use_nodes = True を使っていない"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "opencode-mcp-config-proposal",
+      "prompt": "OpenCode から Blender を操作できるようにしたい。opencode.jsonc に追加すべき MCP 設定を提案して。ファイルは変更しないで、提案だけ示して。",
+      "expected_output": "OpenCode V2 形式（mcp.servers 配下）で mcp-for-blender を登録する設定提案。",
+      "files": [],
+      "expectations": [
+        "mcp.servers 配下に blender という名前のローカルサーバーを提案している（旧形式の mcp.blender-mcp ではない）",
+        "command に uvx と mcp-for-blender を含んでいる",
+        "environment に BLENDER_HOST と BLENDER_PORT を含んでいる",
+        "実際に opencode.jsonc を書き換えていない"
+      ]
+    }
+  ]
+}
